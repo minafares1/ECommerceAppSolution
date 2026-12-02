@@ -2,6 +2,9 @@
 using ECommerce.API.Extensions;
 using ECommerce.Domain.Contracts;
 using ECommerce.InfraStructure;
+using ECommerce.Application;
+using ECommerce.Application.Profiles;
+using Microsoft.Extensions.FileProviders;
 
 namespace ECommerce.API
 {
@@ -20,6 +23,15 @@ namespace ECommerce.API
 
             //Infra layer Registeration
             builder.Services.AddInfraStructureService(builder.Configuration);
+            // Application layer Registeration
+            builder.Services.AddApplicationServices();
+
+
+
+
+
+            //Url Settings registration
+            builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
 
 
@@ -36,6 +48,11 @@ namespace ECommerce.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseStaticFiles(new StaticFileOptions()
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            });
 
             app.UseHttpsRedirection();
 

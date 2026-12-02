@@ -1,7 +1,9 @@
 ﻿using ECommerce.Domain.Contracts;
 using ECommerce.InfraStructure.DATA;
 using ECommerce.InfraStructure.DataSeeding;
+using ECommerce.InfraStructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -22,6 +24,10 @@ namespace ECommerce.InfraStructure
 
             services.AddScoped<IDataSeeder, CatalogDataSeeder>();
             //services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>()
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            //services.AddScoped(typeof(IGenaricRepository<,>), typeof(GenericRepository<,>));
             return services;
         }
     }

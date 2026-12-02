@@ -1,0 +1,4 @@
+$kind: http-request
+url: https://localhost:7080/api/ProductControllar
+method: GET
+order: 1000
