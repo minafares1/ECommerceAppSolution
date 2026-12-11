@@ -9,7 +9,7 @@ namespace ECommerce.Application.Contracts
     public interface IProductService
     {
         Task<Result<ProductDTO>> GetProductByIdAsync(int id, CancellationToken ct = default);
-        Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(CancellationToken ct = default);
+        Task<Result<PaginatedResult<ProductDTO>>> GetAllProductsAsync(ProductQueryParameters queryParameters, CancellationToken ct = default);
         Task<Result<IReadOnlyList<BrandDTO>>> GetAllBrandsAsync(CancellationToken ct = default);
         Task<Result<IReadOnlyList<TypeDTO>>> GetAllTypesAsync(CancellationToken ct = default);
 
