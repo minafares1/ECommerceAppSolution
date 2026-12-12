@@ -25,6 +25,7 @@ namespace ECommerce.API.Controllers
         }
         //Get pruduct ById
         [HttpGet("{id}")]
+       
         public async Task<ActionResult<ProductDTO>> GetProductById(int id, CancellationToken ct)
         {
             var result = await _productService.GetProductByIdAsync(id, ct);

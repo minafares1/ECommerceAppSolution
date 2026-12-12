@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -28,6 +29,13 @@ namespace ECommerce.InfraStructure
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             //services.AddScoped(typeof(IGenaricRepository<,>), typeof(GenericRepository<,>));
+
+            services.AddSingleton<IConnectionMultiplexer>(config =>
+            {
+                return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection")!);
+            });
+
+            services.AddScoped<IBasketRepository, BasketRepository>();  
             return services;
         }
     }
