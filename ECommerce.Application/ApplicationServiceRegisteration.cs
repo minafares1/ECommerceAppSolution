@@ -1,6 +1,8 @@
-﻿using ECommerce.Application.Contracts;
+﻿using ECommerce.Application.AppServices.Contracts;
+using ECommerce.Application.AppServices.Services;
+
 using ECommerce.Application.Profiles;
-using ECommerce.Application.Services;
+
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -16,6 +18,9 @@ namespace ECommerce.Application
 
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IBasketService, BasketService>();
+            services.AddScoped<ICacheService, CacheService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            
 
             return services;
         }

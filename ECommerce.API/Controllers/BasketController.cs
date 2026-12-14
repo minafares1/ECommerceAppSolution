@@ -1,4 +1,4 @@
-﻿using ECommerce.Application.Contracts;
+﻿using ECommerce.Application.AppServices.Contracts;
 using ECommerce.Application.DTOs.Baskets;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

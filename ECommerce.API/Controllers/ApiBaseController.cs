@@ -1,6 +1,7 @@
 ﻿using ECommerce.Application.Common;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace ECommerce.API.Controllers
 {
@@ -60,6 +61,10 @@ namespace ECommerce.API.Controllers
                 StatusCode = statusCode
             };
 
+        }
+        protected string GetEmailFromToken()
+        {
+             return User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("No Email Claim Found");
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using ECommerce.Application.Common;
-using ECommerce.Application.Contracts;
+using ECommerce.Application.AppServices.Contracts;
 using ECommerce.Application.DTOs.Products;
 using ECommerce.Application.Specifications;
 using ECommerce.Domain.Contracts;
@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ECommerce.Application.Services
+namespace ECommerce.Application.AppServices.Services
 {
     internal class ProductService : IProductService
     {

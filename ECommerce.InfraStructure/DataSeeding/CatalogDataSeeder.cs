@@ -17,9 +17,9 @@ namespace ECommerce.InfraStructure.DataSeeding
         {
 			try
 			{
-				var pendingMigration = await dbContext.Database.GetPendingMigrationsAsync();
+				var pendingMigration = await dbContext.Database.GetPendingMigrationsAsync(ct);
 				if (pendingMigration.Any())
-					await dbContext.Database.MigrateAsync();
+					await dbContext.Database.MigrateAsync(ct);
 
 				//seeding
 				var seedRoot = Path.Combine(AppContext.BaseDirectory, "DataSeed");
@@ -28,7 +28,7 @@ namespace ECommerce.InfraStructure.DataSeeding
                 await SeedIfEmpatyAsync<ProductType, int>(seedRoot, "types.json", ct);
                 await SeedIfEmpatyAsync<Product, int>(seedRoot, "products.json", ct);
 
-				var res = await dbContext.SaveChangesAsync();
+				var res = await dbContext.SaveChangesAsync(ct);
 				if (res > 0)
 					logger.LogInformation($"{res} Rows Added");
 				else
@@ -44,7 +44,7 @@ namespace ECommerce.InfraStructure.DataSeeding
 		private async Task SeedIfEmpatyAsync<T,TKey>(string rootPath, string fileName, CancellationToken ct = default ) 
 			              where T : BaseEntity<TKey>
 		{
-			if (await dbContext.Set<T>().AnyAsync())
+			if (await dbContext.Set<T>().AnyAsync(ct))
 			{
 				logger.LogInformation("Table Already Has Data");
 				return;

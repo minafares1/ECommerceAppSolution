@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
+using ECommerce.Application.AppServices.Contracts;
 using ECommerce.Application.Common;
-using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Baskets;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.Baskets;
@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ECommerce.Application.Services
+namespace ECommerce.Application.AppServices.Services
 {
     internal class BasketService : IBasketService
     {
