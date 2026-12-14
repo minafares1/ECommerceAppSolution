@@ -5,6 +5,9 @@ using ECommerce.InfraStructure;
 using ECommerce.Application;
 using ECommerce.Application.Profiles;
 using Microsoft.Extensions.FileProviders;
+using ECommerce.InfraStructure.Idintity.Entities;
+using Microsoft.AspNetCore.Identity;
+using ECommerce.InfraStructure.Idintity.Data;
 
 namespace ECommerce.API
 {
@@ -32,6 +35,12 @@ namespace ECommerce.API
 
             //Url Settings registration
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+
+            //builder.Services.AddIdentity<ApplicationUser, IdentityRole>();
+
+            builder.Services.AddIdentityCore<ApplicationUser>().AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<StoreIdentityDbContext>();
+
 
 
 

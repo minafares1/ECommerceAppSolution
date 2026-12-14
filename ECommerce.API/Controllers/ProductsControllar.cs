@@ -1,4 +1,5 @@
-﻿using ECommerce.Application.Common;
+﻿using ECommerce.API.Attributes;
+using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Products;
 using Microsoft.AspNetCore.Http;
@@ -8,16 +9,17 @@ namespace ECommerce.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductControllar : ApiBaseController
+    public class ProductsControllar : ApiBaseController
     {
         private readonly IProductService _productService;
 
-        public ProductControllar(IProductService productService)
+        public ProductsControllar(IProductService productService)
         {
             _productService = productService;
         }
         //Get All Pruducts
         [HttpGet]
+        [RedisCache(120)]
         public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAllProducts([FromQuery] ProductQueryParameters queryParameters, CancellationToken ct)
         {
            var result = await _productService.GetAllProductsAsync(queryParameters, ct);
